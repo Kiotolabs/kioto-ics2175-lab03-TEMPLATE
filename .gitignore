@@ -1,0 +1,9 @@
+*.depend
+*.layout
+*.o
+*.exe
+bin/
+obj/
+.DS_Store
+Thumbs.db
+grade.json

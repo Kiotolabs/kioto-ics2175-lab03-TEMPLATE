@@ -1,0 +1,32 @@
+name: Lab 03 validation
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ['student/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run Kioto validation
+        env:
+          KIOTO_ACTOR: ${{ github.event.pull_request.user.login || github.actor }}
+          KIOTO_HEAD_REF: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          KIOTO_COMMITS: ${{ github.event.pull_request.commits }}
+        run: python tools/grader.py check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab03-grade
+          path: grade.json
