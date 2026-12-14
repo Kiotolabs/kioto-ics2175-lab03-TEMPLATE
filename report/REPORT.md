@@ -33,8 +33,8 @@ The laboratory exercises were completed using the following development environm
 | IDE                  | Code::Blocks                |
 | Compiler             | GCC                         |
 | Programming language | C                           |
-| Compiler version     | [Insert actual GCC version] |
-| Code::Blocks version | [Insert actual version]     |
+| Compiler version     | [14.2.0] |
+| Code::Blocks version | [25.03]     |
 
 Code::Blocks was used to write and manage the C source files, while GCC was used to compile the programs.
 
