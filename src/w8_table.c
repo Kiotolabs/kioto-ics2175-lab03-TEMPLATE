@@ -1,16 +1,51 @@
+
 /*
  * Lab 03 - Week 8: Nested loops
- * Name: <YOUR FULL NAME>
- * Reg: <YOUR REGISTRATION NUMBER>
+ * Name: Clement Lesuuda
+ * Reg: ENB211-0013/2025
  */
+
 #include <stdio.h>
 
-/* Input (one per line): rows, cols. Both must be 1..9, else print
- *   Error: invalid size
- * Otherwise print one line per row:   Row 1: v v v ...
- * where the cell in row r, column c is  r * c + GRID_K  (your personal GRID_K),
- * then a final line   Sum: <total of every cell> */
+#define GRID_K 5
+
 int main(void)
 {
+    int rows, cols;
+    int r, c;
+    int value;
+    int sum = 0;
+
+    /* Read number of rows and columns */
+    scanf("%d", &rows);
+    scanf("%d", &cols);
+
+    /* Validate dimensions */
+    if (rows < 1 || rows > 9 || cols < 1 || cols > 9)
+    {
+        printf("Error: invalid size\n");
+        return 0;
+    }
+
+    /* Generate the grid using nested loops */
+    for (r = 1; r <= rows; r++)
+    {
+        printf("Row %d:", r);
+
+        for (c = 1; c <= cols; c++)
+        {
+            value = (r * c) + GRID_K;
+
+            printf(" %d", value);
+
+            sum += value;
+        }
+
+        printf("\n");
+    }
+
+    /* Display sum of all cells */
+    printf("Sum: %d\n", sum);
+
     return 0;
 }
