@@ -10,8 +10,8 @@
 **Development Environment:** Code::Blocks
 **Compiler:** GCC
 
-**Fork URL:** [Insert your GitHub fork URL]
-**Pull Request URL:** [Insert your pull request URL]
+**Fork URL:** [https://github.com/clementlesuuda0-byte/kioto-ics2175-lab03]
+**Pull Request URL:** [https://github.com/Kiotolabs/kioto-ics-lab03/pull/1]
 
 ---
 
